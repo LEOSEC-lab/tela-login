@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Totem Pro - SEDUC SP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="animated-bg" id="bg"></div>
+
+    <div class="app-container" id="main-app">
+        
+        <aside class="sidebar">
+            <div class="nav-item active" onclick="changeCategory('docs', this)"><i>📄</i><span>Docs</span></div>
+            <div class="nav-item" onclick="changeCategory('ped', this)"><i>🎓</i><span>Pedag</span></div>
+            <div class="nav-item" onclick="changeCategory('agenda', this)"><i>📅</i><span>Agenda</span></div>
+            <div class="nav-item" onclick="changeCategory('matri', this)"><i>📝</i><span>Matric</span></div>
+            <div class="nav-item" onclick="changeCategory('sup', this)"><i>🛡️</i><span>Sup</span></div>
+            <div class="nav-item" onclick="changeCategory('carreira', this)"><i>🚀</i><span>Carreira</span></div>
+        </aside>
+
+        <main class="content-area">
+            <header class="header-premium">
+                <div class="logo-area">
+                    <div class="logo-icon">S</div>
+                    <div>
+                        <h1>AUTOATENDIMENTO</h1>
+                        <p class="subtitle">Portal de Serviços Escolares - SEDUC SP</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div id="clock">00:00:00</div>
+                    <p class="agency-name">GOVERNO DO ESTADO DE SÃO PAULO</p>
+                </div>
+            </header>
+
+            <div class="systems-bar">
+                <a href="https://saladofuturo.educacao.sp.gov.br/" target="_blank" class="sys-chip">
+                    <img src="https://logodownload.org/wp-content/uploads/2017/10/governo-estado-sao-paulo-logo.png" alt="SALA">
+                    SALA DO ALUNO
+                </a>
+                <a href="https://sed.educacao.sp.gov.br/" target="_blank" class="sys-chip">
+                    <img src="https://sed.educacao.sp.gov.br/Content/Images/logo-sed.png" alt="SED">
+                    SECRETARIA DIGITAL
+                </a>
+                <a href="https://estudante.sptrans.com.br/" target="_blank" class="sys-chip">
+                    <img src="https://www.sptrans.com.br/media/16945/sptrans-30-anos-2x.png" alt="SPTrans">
+                    BILHETE ÚNICO
+                </a>
+                <a href="https://www.ciee.org.br/" target="_blank" class="sys-chip">
+                    <span>🎓</span> CIEE (Estágios)
+                </a>
+            </div>
+
+            <div class="services-container">
+                <h2 id="cat-title">Documentos Rápidos</h2>
+                <div class="services-grid" id="grid"></div>
+            </div>
+        </main>
+
+        <aside class="protocol-panel">
+            <h2>📋 Meu Pedido</h2>
+            <div id="selected-list">
+                <div class="empty-cart">
+                    <span>🛒</span>
+                    <p>Nenhum serviço selecionado</p>
+                </div>
+            </div>
+            <button class="btn-confirm" id="btn-confirm" disabled onclick="confirmar()">CONFIRMAR E EMITIR</button>
+        </aside>
+
+    </div>
+
+    <div class="modal-overlay" id="modal">
+        <div class="ticket-receipt">
+            <span class="success-icon">✨</span>
+            <h2>PEDIDO REALIZADO!</h2>
+            <p>Retire sua senha no dispenser abaixo:</p>
+            <div id="ticket-id">#0000</div>
+            <p id="ticket-summary"></p>
+            <button class="btn-done" onclick="reset()">CONCLUÍDO</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
